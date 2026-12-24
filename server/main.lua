@@ -244,3 +244,9 @@ end)
 AddEventHandler('playerDropped', function()
 	respawning[source] = nil
 end)
+
+AddEventHandler('qbx_core:server:playerLoggedOut', function(playerId)
+	respawning[playerId] = nil
+	-- Saves nothing, as the character is already unloaded.
+	Player(playerId).state:set(DEATH_STATE_STATE_BAG, sharedConfig.deathState.ALIVE, true)
+end)

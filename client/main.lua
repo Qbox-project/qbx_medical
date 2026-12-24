@@ -151,6 +151,8 @@ local function resetMinorInjuries()
     doLimbAlert()
 end
 
+exports('ResetMinorInjuries', resetMinorInjuries)
+
 local function resetAllInjuries()
     for bodyPartKey in pairs(sharedConfig.bodyParts) do
         SetInjury(bodyPartKey, nil)

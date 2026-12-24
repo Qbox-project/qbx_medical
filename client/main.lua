@@ -211,6 +211,14 @@ CreateThread(function()
     end
 end)
 
+---heals all injuries and removes their visible effects.
+function ClearAilments()
+    ClearPedBloodDamage(cache.ped)
+    SetPlayerSprint(cache.playerId, true)
+    resetAllInjuries()
+    ResetPedMovementClipset(cache.ped, 0.0)
+end
+
 ---Revives player, healing all injuries
 RegisterNetEvent('qbx_medical:client:playerRevived', function()
     if DeathState ~= sharedConfig.deathState.ALIVE then
@@ -224,10 +232,7 @@ RegisterNetEvent('qbx_medical:client:playerRevived', function()
     TriggerEvent('police:client:DeEscort')
     SetEntityMaxHealth(cache.ped, 200)
     SetEntityHealth(cache.ped, 200)
-    ClearPedBloodDamage(cache.ped)
-    SetPlayerSprint(cache.playerId, true)
-    resetAllInjuries()
-    ResetPedMovementClipset(cache.ped, 0.0)
+    ClearAilments()
     TriggerServerEvent('hud:server:RelieveStress', 100)
     exports.qbx_core:Notify(locale('info.healthy'), 'inform')
     LocalPlayer.state.invBusy = false

@@ -56,7 +56,7 @@ end
 exports('MakePlayerFadeOut', makePlayerFadeOut)
 
 local function applyBleedEffects()
-    if not QBX.PlayerData then return end
+    if not CharacterLoaded then return end
     local bleedDamage = BleedLevel * config.bleedDamageTimer
     ApplyDamageToPed(cache.ped, bleedDamage, false)
     SendBleedAlert()

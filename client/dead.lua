@@ -26,6 +26,7 @@ exports('PlayDeadAnimation', playDeadAnimation)
 
 ---put player in death animation and make invincible
 function OnDeath(attacker, weapon)
+    if not CharacterLoaded then return end
     SetDeathState(sharedConfig.deathState.DEAD)
     WaitForPlayerToStopMoving()
 
@@ -36,11 +37,13 @@ function OnDeath(attacker, weapon)
             Wait(0)
         end
     end)
-    plyState.invBusy = true
 
     lib.requestAnimDict('dead')
     lib.requestAnimDict('veh@low@front_ps@idle_duck')
     ResurrectPlayer()
+    -- The player can be revived or log out during the waits above.
+    if DeathState ~= sharedConfig.deathState.DEAD then return end
+    plyState.invBusy = true
     playDeadAnimation()
     SetEntityInvincible(cache.ped, true)
     SetEntityHealth(cache.ped, GetEntityMaxHealth(cache.ped))

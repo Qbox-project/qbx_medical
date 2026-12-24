@@ -66,7 +66,7 @@ local startLastStandLock = false
 
 ---put player in last stand mode and notify EMS.
 function StartLastStand(attacker, weapon)
-    if startLastStandLock then return end
+    if startLastStandLock or not CharacterLoaded then return end
     startLastStandLock = true
     TriggerEvent('ox_inventory:disarm', cache.playerId, true)
     WaitForPlayerToStopMoving()
@@ -75,9 +75,14 @@ function StartLastStand(attacker, weapon)
     lib.requestAnimDict('dead')
     lib.requestAnimDict('veh@low@front_ps@idle_duck')
     TriggerServerEvent('InteractSound_SV:PlayOnSource', 'demo', 0.1)
-    LaststandTime = config.laststandReviveInterval
     ResurrectPlayer()
     SetEntityHealth(cache.ped, 150)
+    -- The player can log out during the waits above.
+    if not CharacterLoaded then
+        startLastStandLock = false
+        return
+    end
+    LaststandTime = config.laststandReviveInterval
     SetDeathState(sharedConfig.deathState.LAST_STAND)
     PlayLastStandAnimation()
     TriggerEvent('qbx_medical:client:onPlayerLaststand', attacker, weapon)

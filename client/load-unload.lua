@@ -1,4 +1,5 @@
 local config = require 'config.client'
+local sharedConfig = require 'config.shared'
 local plyState = LocalPlayer.state
 
 CharacterLoaded = plyState.isLoggedIn
@@ -47,8 +48,22 @@ AddEventHandler('QBCore:Client:OnPlayerLoaded', function()
     onPlayerLoaded()
 end)
 
+---stops everything tied to the character, so nothing carries over to the next one.
 RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
     CharacterLoaded = false
+
+    if DeathState ~= sharedConfig.deathState.ALIVE then
+        -- Only set locally, as the server would save a replicated change as a revive.
+        plyState:set(DEATH_STATE_STATE_BAG, sharedConfig.deathState.ALIVE, false)
+        DeathState = sharedConfig.deathState.ALIVE
+        ClearPedTasks(cache.ped)
+        SetEntityInvincible(cache.ped, false)
+        plyState.invBusy = false
+    end
+
+    DeathTime = 0
+    LaststandTime = 0
+    ClearAilments()
 end)
 
 AddEventHandler('onResourceStart', function(resourceName)

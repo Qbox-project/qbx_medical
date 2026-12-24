@@ -54,3 +54,7 @@ end
 AddEventHandler('hospital:client:isEscorted', function(bool)
     isEscorted = bool
 end)
+
+RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
+    isEscorted = false
+end)

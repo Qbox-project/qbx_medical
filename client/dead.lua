@@ -50,7 +50,6 @@ function OnDeath(attacker, weapon)
     -- Establish the downed pose before other resources handle the death.
     TriggerEvent('qbx_medical:client:onPlayerDied', attacker, weapon)
     TriggerServerEvent('qbx_medical:server:onPlayerDied', attacker, weapon)
-    TriggerServerEvent('InteractSound_SV:PlayOnSource', 'demo', 0.1)
     CheckForRespawn()
 end
 

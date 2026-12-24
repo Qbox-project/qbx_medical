@@ -48,6 +48,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) đã chết",
-        "death_log_message": "%s đã giết %s bằng một **%s** (%s)"
+        "death_log_message": "%s đã giết %s bằng một **%s** (%s)",
+        "last_stand_log_message": "%s đã hạ gục %s bằng một **%s** (%s)"
     }
 }

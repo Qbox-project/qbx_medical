@@ -48,6 +48,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) on kuollut",
-        "death_log_message": "%s on tappanut %s välineellä **%s** (%s)"
+        "death_log_message": "%s on tappanut %s välineellä **%s** (%s)",
+        "last_stand_log_message": "%s on kaatanut %s välineellä **%s** (%s)"
     }
 }

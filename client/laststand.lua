@@ -1,6 +1,5 @@
 local config = require 'config.client'
 local sharedConfig = require 'config.shared'
-local WEAPONS = exports.qbx_core:GetWeapons()
 
 ---blocks until ped is no longer moving
 function WaitForPlayerToStopMoving()
@@ -31,23 +30,8 @@ function EndLastStand()
     TriggerServerEvent('qbx_medical:server:onPlayerLaststandEnd')
 end
 
-local function logPlayerKiller()
-    local killer_2, killerWeapon = NetworkGetEntityKillerOfPlayer(cache.playerId)
-    local killer = GetPedSourceOfDeath(cache.ped)
-
-    if killer_2 ~= 0 and killer_2 ~= -1 then
-        killer = killer_2
-    end
-
-    local killerId = NetworkGetPlayerIndexFromPed(killer)
-    local killerName = killerId ~= -1 and (' %s (%d)'):format(GetPlayerName(killerId), GetPlayerServerId(killerId)) or locale('info.self_death')
-    local weaponItem = WEAPONS[killerWeapon]
-    local weaponLabel = (weaponItem and weaponItem.label) or locale('info.wep_unknown')
-    local weaponName = (weaponItem and weaponItem.name) or locale('info.wep_unknown')
-    local message = locale('logs.death_log_message', killerName, GetPlayerName(cache.playerId), weaponLabel, weaponName)
-
-    lib.callback.await('qbx_medical:server:log', false, 'playerKiller', message)
-end
+---@type Killer?
+DownedBy = nil
 
 ---count down last stand, if last stand is over, put player in death mode and log the killer.
 local function countdownLastStand()
@@ -56,7 +40,7 @@ local function countdownLastStand()
     else
         exports.qbx_core:Notify(locale('error.bled_out'), 'error')
         EndLastStand()
-        logPlayerKiller()
+        LogKiller('playerKiller', 'logs.death_log_message', DownedBy)
         DeathTime = config.deathTime
         OnDeath()
     end
@@ -69,6 +53,10 @@ function StartLastStand(attacker, weapon)
     if startLastStandLock or not CharacterLoaded then return end
     startLastStandLock = true
     TriggerEvent('ox_inventory:disarm', cache.playerId, true)
+    DownedBy = GetKiller(attacker, weapon)
+    if attacker or weapon then
+        LogKiller('playerDowned', 'logs.last_stand_log_message', DownedBy)
+    end
     WaitForPlayerToStopMoving()
     -- Load before resurrection so streaming cannot leave the player standing.
     lib.requestAnimDict(LastStandDict)

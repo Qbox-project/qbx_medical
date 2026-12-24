@@ -48,6 +48,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) ميت",
-        "death_log_message": "%s قتل %s ب **%s** (%s)"
+        "death_log_message": "%s قتل %s ب **%s** (%s)",
+        "last_stand_log_message": "%s أسقط %s أرضًا ب **%s** (%s)"
     }
 }

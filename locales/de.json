@@ -48,6 +48,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) is gestorben",
-        "death_log_message": "%s tötete %s mit einer/einem **%s** (%s)"
+        "death_log_message": "%s tötete %s mit einer/einem **%s** (%s)",
+        "last_stand_log_message": "%s hat %s mit einer/einem **%s** (%s) kampfunfähig gemacht"
     }
 }

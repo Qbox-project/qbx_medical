@@ -48,6 +48,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) está muerto",
-        "death_log_message": "%s ha matado %s con **%s** (%s)"
+        "death_log_message": "%s ha matado %s con **%s** (%s)",
+        "last_stand_log_message": "%s ha derribado a %s con **%s** (%s)"
     }
 }

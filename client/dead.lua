@@ -54,8 +54,6 @@ function OnDeath(attacker, weapon)
     CheckForRespawn()
 end
 
-exports('KillPlayer', OnDeath)
-
 local function respawn()
     local success = lib.callback.await('qbx_medical:server:respawn')
     if not success then return end
@@ -102,21 +100,55 @@ exports('DisableRespawn', function()
     allowRespawn = false
 end)
 
----log the death of a player along with the attacker and the weapon used.
----@param victim number ped
----@param attacker number ped
----@param weapon string weapon hash
-local function logDeath(victim, attacker, weapon)
-    local playerId = NetworkGetPlayerIndexFromPed(victim)
-    local playerName = (' %s (%d)'):format(GetPlayerName(playerId), GetPlayerServerId(playerId)) or locale('info.self_death')
-    local killerId = NetworkGetPlayerIndexFromPed(attacker)
-    local killerName = killerId ~= -1 and ('%s (%d)'):format(GetPlayerName(killerId), GetPlayerServerId(killerId)) or locale('info.self_death')
-    local weaponLabel = WEAPONS[weapon]?.label or 'Unknown'
-    local weaponName = WEAPONS[weapon]?.name or 'Unknown'
-    local message = locale('logs.death_log_message', killerName, playerName, weaponLabel, weaponName)
-
-    lib.callback.await('qbx_medical:server:log', false, 'logDeath', message)
+---@param playerId number
+---@return string
+local function getPlayerLabel(playerId)
+    return ('%s (%d)'):format(GetPlayerName(playerId), GetPlayerServerId(playerId))
 end
+
+---@class Killer
+---@field name string
+---@field weaponLabel string
+---@field weaponName string
+
+---Returns names rather than handles, as the attacker may be gone by the time the player bleeds out.
+---@param attacker? number entity that dealt the damage, a vehicle counts as its driver
+---@param weapon? number weapon hash
+---@return Killer
+function GetKiller(attacker, weapon)
+    if attacker and IsEntityAVehicle(attacker) then
+        attacker = GetPedInVehicleSeat(attacker, -1)
+    end
+
+    local playerId = attacker and NetworkGetPlayerIndexFromPed(attacker) or -1
+    local weaponItem = WEAPONS[weapon]
+
+    return {
+        name = playerId ~= -1 and getPlayerLabel(playerId) or locale('info.self_death'),
+        weaponLabel = weaponItem and weaponItem.label or locale('info.wep_unknown'),
+        weaponName = weaponItem and weaponItem.name or locale('info.wep_unknown'),
+    }
+end
+
+---Sends the log without waiting, so the player does not stay in the previous state for the round trip.
+---@param event string
+---@param message string locale key
+---@param killer Killer
+function LogKiller(event, message, killer)
+    lib.callback('qbx_medical:server:log', false, function() end, event, locale(message, killer.name, getPlayerLabel(cache.playerId), killer.weaponLabel, killer.weaponName))
+end
+
+---@param attacker? number entity that dealt the damage
+---@param weapon? number weapon hash
+exports('KillPlayer', function(attacker, weapon)
+    if (attacker or weapon) and DeathState ~= sharedConfig.deathState.DEAD then
+        LogKiller('logDeath', 'logs.death_log_message', GetKiller(attacker, weapon))
+    end
+    OnDeath(attacker, weapon)
+end)
+
+---@type { attacker: number, weapon: number, isLethal: boolean }?
+local pendingHit
 
 ---when player is killed by another player, set last stand mode, or if already in last stand mode, set player to dead mode.
 ---@param event string
@@ -124,13 +156,27 @@ end
 AddEventHandler('gameEventTriggered', function(event, data)
     if event ~= 'CEventNetworkEntityDamage' then return end
     if not plyState.isLoggedIn then return end
-    local victim, attacker, victimDied, weapon = data[1], data[2], data[4], data[7]
-    if not IsEntityAPed(victim) or not victimDied or NetworkGetPlayerIndexFromPed(victim) ~= cache.playerId or not IsEntityDead(cache.ped) then return end
+    local victim, attacker, isLethal, weapon = data[1], data[2], data[6] == 1, data[7]
+    if not IsEntityAPed(victim) or NetworkGetPlayerIndexFromPed(victim) ~= cache.playerId or not IsEntityDead(cache.ped) then return end
+
+    local hit = { attacker = attacker, weapon = weapon, isLethal = isLethal }
+    if pendingHit then
+        if isLethal and not pendingHit.isLethal then pendingHit = hit end
+        return
+    end
+
+    -- Hits of one frame are all reported after the ped died, so the first is not always the lethal one.
+    pendingHit = hit
+    Wait(0)
+    attacker, weapon = pendingHit.attacker, pendingHit.weapon
+    pendingHit = nil
+    if not IsEntityDead(cache.ped) then return end
+
     if DeathState == sharedConfig.deathState.ALIVE then
         StartLastStand(attacker, weapon)
     elseif DeathState == sharedConfig.deathState.LAST_STAND then
         EndLastStand()
-        logDeath(victim, attacker, weapon)
+        LogKiller('logDeath', 'logs.death_log_message', GetKiller(attacker, weapon))
         DeathTime = config.deathTime
         OnDeath(attacker, weapon)
     end

@@ -48,6 +48,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) is dood",
-        "death_log_message": "%s heeft %s gedood met een **%s** (%s)"
+        "death_log_message": "%s heeft %s gedood met een **%s** (%s)",
+        "last_stand_log_message": "%s heeft %s neergehaald met een **%s** (%s)"
     }
 }

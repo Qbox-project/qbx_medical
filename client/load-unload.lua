@@ -1,6 +1,13 @@
 local config = require 'config.client'
 local plyState = LocalPlayer.state
 
+CharacterLoaded = plyState.isLoggedIn
+
+-- Some multicharacter resources never trigger QBCore:Client:OnPlayerLoaded on this client.
+AddStateBagChangeHandler('isLoggedIn', ('player:%s'):format(cache.serverId), function(_, _, value)
+    if value then CharacterLoaded = true end
+end)
+
 ---Initialize health and armor settings on the player's ped
 ---@param ped number
 ---@param playerId number
@@ -16,7 +23,7 @@ end
 ---starts death or last stand based off of player's metadata
 ---@param metadata any
 local function initDeathAndLastStand(metadata)
-    if not plyState.isLoggedIn then return end
+    if not CharacterLoaded then return end
     if metadata.isdead then
         DeathTime = config.deathTime
         OnDeath()
@@ -35,7 +42,14 @@ local function onPlayerLoaded()
     end)
 end
 
-AddEventHandler('QBCore:Client:OnPlayerLoaded', onPlayerLoaded)
+AddEventHandler('QBCore:Client:OnPlayerLoaded', function()
+    CharacterLoaded = true
+    onPlayerLoaded()
+end)
+
+RegisterNetEvent('QBCore:Client:OnPlayerUnload', function()
+    CharacterLoaded = false
+end)
 
 AddEventHandler('onResourceStart', function(resourceName)
     if cache.resource ~= resourceName then return end

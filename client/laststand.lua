@@ -62,7 +62,6 @@ function StartLastStand(attacker, weapon)
     lib.requestAnimDict(LastStandDict)
     lib.requestAnimDict('dead')
     lib.requestAnimDict('veh@low@front_ps@idle_duck')
-    TriggerServerEvent('InteractSound_SV:PlayOnSource', 'demo', 0.1)
     ResurrectPlayer()
     SetEntityHealth(cache.ped, 150)
     -- The player can log out during the waits above.

@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Bạn đang bị chảy máu..."
+        "bled_out": "Bạn đang bị chảy máu...",
+        "not_online": "Người chơi không trực tuyến"
     },
     "success": {
         "wounds_healed": "Vết thương của bạn đã lành"

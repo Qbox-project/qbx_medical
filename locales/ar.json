@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "لقد نزفت"
+        "bled_out": "لقد نزفت",
+        "not_online": "اللاعب غير متصل"
     },
     "success": {
         "wounds_healed": "لقد التئمت جروحك"

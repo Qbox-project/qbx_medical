@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Vous vous êtes vidé de votre sang..."
+        "bled_out": "Vous vous êtes vidé de votre sang...",
+        "not_online": "Le joueur n'est pas connecté"
     },
     "success": {
         "wounds_healed": "Vos blessures ont été soignées !"

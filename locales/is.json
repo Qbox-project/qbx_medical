@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Þér hefur blætt út..."
+        "bled_out": "Þér hefur blætt út...",
+        "not_online": "Leikmaðurinn er ekki á netinu"
     },
     "success": {
         "wounds_healed": "Sár þín hafa verið gróin!"

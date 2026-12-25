@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Du er blødt ud..."
+        "bled_out": "Du er blødt ud...",
+        "not_online": "Spilleren er ikke online"
     },
     "success": {
         "wounds_healed": "Dine sår er helet!"

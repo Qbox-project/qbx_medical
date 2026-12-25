@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Je bent leeggebloed..."
+        "bled_out": "Je bent leeggebloed...",
+        "not_online": "De speler is niet online"
     },
     "success": {
         "wounds_healed": "Je wonden zijn genezen!"

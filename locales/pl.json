@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Doszło do wykrwawienia..."
+        "bled_out": "Doszło do wykrwawienia...",
+        "not_online": "Gracz nie jest online"
     },
     "success": {
         "wounds_healed": "Rany zostały wyleczone!"

@@ -39,6 +39,8 @@ DeathState = playerState[DEATH_STATE_STATE_BAG] or sharedConfig.deathState.ALIVE
 AddStateBagChangeHandler(DEATH_STATE_STATE_BAG, ('player:%s'):format(cache.serverId), function(_, _, value)
     -- The server echoes every change back, so last stand can arrive again after the player has died.
     if DeathState == sharedConfig.deathState.DEAD and value == sharedConfig.deathState.LAST_STAND then return end
+    -- A change made right before a logout is echoed after it.
+    if not CharacterLoaded and value ~= sharedConfig.deathState.ALIVE then return end
     DeathState = value
 end)
 

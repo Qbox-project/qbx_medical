@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Te desangraste..."
+        "bled_out": "Te desangraste...",
+        "not_online": "El jugador no está conectado"
     },
     "success": {
         "wounds_healed": "¡Tus heridas han sido curadas!"

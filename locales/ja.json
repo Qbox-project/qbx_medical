@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "出血多量で死亡しました..."
+        "bled_out": "出血多量で死亡しました...",
+        "not_online": "プレイヤーはオンラインではありません"
     },
     "success": {
         "wounds_healed": "傷が治療されました！"

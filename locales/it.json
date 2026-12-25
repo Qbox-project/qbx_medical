@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Sei dissanguato..."
+        "bled_out": "Sei dissanguato...",
+        "not_online": "Il giocatore non è online"
     },
     "success": {
         "wounds_healed": "Le tue ferite sono state guarite!"

@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Vykrvácel(a) jsi..."
+        "bled_out": "Vykrvácel(a) jsi...",
+        "not_online": "Hráč není online"
     },
     "success": {
         "wounds_healed": "Tvá zranění byla uzdravena!"

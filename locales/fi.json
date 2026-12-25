@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Olet vuotanut kuiviin..."
+        "bled_out": "Olet vuotanut kuiviin...",
+        "not_online": "Pelaaja ei ole paikalla"
     },
     "success": {
         "wounds_healed": "Haavasi on hoidettu!"

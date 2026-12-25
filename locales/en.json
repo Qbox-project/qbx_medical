@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "You have bled out..."
+        "bled_out": "You have bled out...",
+        "not_online": "Player not online"
     },
     "success": {
         "wounds_healed": "Your wounds have been healed!"

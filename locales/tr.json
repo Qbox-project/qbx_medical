@@ -1,6 +1,7 @@
 {
     "error": {
-        "bled_out": "Kan kaybettiniz..."
+        "bled_out": "Kan kaybettiniz...",
+        "not_online": "Oyuncu çevrimiçi değil"
     },
     "success": {
         "wounds_healed": "Yaralarınız iyileştirildi!"

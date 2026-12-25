@@ -38,8 +38,10 @@ local function onPlayerLoaded()
     pcall(function() exports.spawnmanager:setAutoSpawn(false) end)
     CreateThread(function()
         Wait(1000)
-        initHealthAndArmor(cache.ped, cache.playerId, QBX.PlayerData.metadata)
-        initDeathAndLastStand(QBX.PlayerData.metadata)
+        local metadata = QBX.PlayerData.metadata
+        if not metadata then return end
+        initHealthAndArmor(cache.ped, cache.playerId, metadata)
+        initDeathAndLastStand(metadata)
     end)
 end
 

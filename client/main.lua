@@ -239,7 +239,7 @@ RegisterNetEvent('qbx_medical:client:playerRevived', function()
     SetEntityMaxHealth(cache.ped, 200)
     SetEntityHealth(cache.ped, 200)
     ClearAilments()
-    TriggerServerEvent('hud:server:RelieveStress', 100)
+    TriggerServerEvent('hud:server:RelieveStress', 100, true)
     exports.qbx_core:Notify(locale('info.healthy'), 'inform')
     LocalPlayer.state.invBusy = false
 end)

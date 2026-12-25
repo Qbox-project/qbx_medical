@@ -112,10 +112,7 @@ if GetResourceState('monitor') ~= 'missing' then
         AddEventHandler('txAdmin:events:playerHealed', function(eventData)
             if GetInvokingResource() ~= 'monitor' or type(eventData) ~= 'table' then return end
             local target = eventData.target
-            if type(target) == 'number' then
-                revivePlayer(target)
-                heal(target)
-            end
+            if type(target) == 'number' then revivePlayer(target) end
         end)
     else
         lib.print.info(('txAdmin %s integration enabled (Legacy API)'):format(TX_VERSION))
@@ -127,10 +124,7 @@ if GetResourceState('monitor') ~= 'missing' then
         AddEventHandler('txAdmin:events:healedPlayer', function(eventData)
             if GetInvokingResource() ~= 'monitor' or type(eventData) ~= 'table' then return end
             local target = eventData.id
-            if type(target) == 'number' then
-                revivePlayer(target)
-                heal(target)
-            end
+            if type(target) == 'number' then revivePlayer(target) end
         end)
     end
 end

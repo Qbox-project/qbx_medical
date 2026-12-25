@@ -2,6 +2,7 @@ local config = require 'config.client'
 local sharedConfig = require 'config.shared'
 local WEAPONS = exports.qbx_core:GetWeapons()
 local allowRespawn = true
+local respawnRetryTime = 30
 local plyState = LocalPlayer.state
 
 local function playDeadAnimation()
@@ -53,14 +54,22 @@ function OnDeath(attacker, weapon)
     CheckForRespawn()
 end
 
+---@return boolean success
 local function respawn()
     local success = lib.callback.await('qbx_medical:server:respawn')
-    if not success then return end
+    if not success then
+        if DeathState == sharedConfig.deathState.DEAD then
+            RespawnHoldTime = 5
+            DeathTime = math.max(DeathTime, respawnRetryTime)
+        end
+        return false
+    end
     if QBX.PlayerData.metadata.ishandcuffed then
         TriggerEvent('police:client:GetCuffed', -1)
     end
     TriggerEvent('police:client:DeEscort')
     plyState.invBusy = false
+    return true
 end
 
 local respawnCheck = 0
@@ -71,10 +80,7 @@ function CheckForRespawn()
     local check = respawnCheck
     RespawnHoldTime = 5
     while DeathState == sharedConfig.deathState.DEAD and respawnCheck == check do
-        if IsControlPressed(0, 38) and RespawnHoldTime <= 1 and allowRespawn then
-            respawn()
-            return
-        end
+        if IsControlPressed(0, 38) and RespawnHoldTime <= 1 and allowRespawn and respawn() then return end
         if IsControlPressed(0, 38) then
             RespawnHoldTime -= 1
         end
@@ -85,10 +91,7 @@ function CheckForRespawn()
             RespawnHoldTime = 0
         end
         DeathTime -= 1
-        if DeathTime <= 0 and allowRespawn then
-            respawn()
-            return
-        end
+        if DeathTime <= 0 and allowRespawn and respawn() then return end
         Wait(1000)
     end
 end

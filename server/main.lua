@@ -231,6 +231,11 @@ lib.callback.register('qbx_medical:server:respawn', function(source)
 		return false
 	end
 	TriggerEvent('qbx_medical:server:playerRespawned', source)
+	-- Whoever handles the respawn cancels the event if there is no place for the player.
+	if WasEventCanceled() then
+		respawning[source] = nil
+		return false
+	end
 	SetTimeout(30000, function()
 		if respawning[source] == respawnToken then respawning[source] = nil end
 	end)

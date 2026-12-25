@@ -208,13 +208,13 @@ return {
 
         --[[ Shotguns ]] --
         [`WEAPON_ASSAULTSHOTGUN`] = weaponClasses.SHOTGUN,
-        [`WEAPON_BULLUPSHOTGUN`] = weaponClasses.SHOTGUN,
+        [`WEAPON_BULLPUPSHOTGUN`] = weaponClasses.SHOTGUN,
         [`WEAPON_DBSHOTGUN`] = weaponClasses.SHOTGUN,
         [`WEAPON_HEAVYSHOTGUN`] = weaponClasses.SHOTGUN,
         [`WEAPON_PUMPSHOTGUN`] = weaponClasses.SHOTGUN,
         [`WEAPON_PUMPSHOTGUN_MK2`] = weaponClasses.SHOTGUN,
         [`WEAPON_SAWNOFFSHOTGUN`] = weaponClasses.SHOTGUN,
-        [`WEAPON_SWEEPERSHOTGUN`] = weaponClasses.SHOTGUN,
+        [`WEAPON_AUTOSHOTGUN`] = weaponClasses.SHOTGUN,
 
         --[[ Animals ]] --
         [`WEAPON_ANIMAL`] = weaponClasses.WILDLIFE, -- Animal
@@ -237,8 +237,8 @@ return {
         [`WEAPON_BAT`] = weaponClasses.HEAVY_IMPACT,
         [`WEAPON_CROWBAR`] = weaponClasses.HEAVY_IMPACT,
         [`WEAPON_FIREEXTINGUISHER`] = weaponClasses.HEAVY_IMPACT,
-        [`WEAPON_FIRWORK`] = weaponClasses.HEAVY_IMPACT,
-        [`WEAPON_GOLFLCUB`] = weaponClasses.HEAVY_IMPACT,
+        [`WEAPON_FIREWORK`] = weaponClasses.HEAVY_IMPACT,
+        [`WEAPON_GOLFCLUB`] = weaponClasses.HEAVY_IMPACT,
         [`WEAPON_HAMMER`] = weaponClasses.HEAVY_IMPACT,
         [`WEAPON_PETROLCAN`] = weaponClasses.HEAVY_IMPACT,
         [`WEAPON_POOLCUE`] = weaponClasses.HEAVY_IMPACT,

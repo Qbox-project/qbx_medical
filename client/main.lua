@@ -241,5 +241,5 @@ RegisterNetEvent('qbx_medical:client:playerRevived', function()
     ClearAilments()
     TriggerServerEvent('hud:server:RelieveStress', 100, true)
     exports.qbx_core:Notify(locale('info.healthy'), 'inform')
-    LocalPlayer.state.invBusy = false
+    LocalPlayer.state.invBusy = QBX.PlayerData.metadata.ishandcuffed or false
 end)

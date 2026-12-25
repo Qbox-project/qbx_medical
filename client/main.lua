@@ -14,6 +14,7 @@ Injuries = {}
 for bodyPartKey in pairs(sharedConfig.bodyParts) do
     local bodyPartStateBag = BODY_PART_STATE_BAG_PREFIX .. bodyPartKey
     Injuries[bodyPartKey] = playerState[bodyPartStateBag]
+    if Injuries[bodyPartKey] then NumInjuries += 1 end
     AddStateBagChangeHandler(bodyPartStateBag, ('player:%s'):format(cache.serverId), function(_, _, value)
         Injuries[bodyPartKey] = value
     end)

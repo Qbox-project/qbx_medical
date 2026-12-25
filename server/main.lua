@@ -230,6 +230,8 @@ lib.callback.register('qbx_medical:server:respawn', function(source)
 		respawning[source] = nil
 		return false
 	end
+	-- The player can be revived or log out while a hook waits.
+	if respawning[source] ~= respawnToken then return false end
 	TriggerEvent('qbx_medical:server:playerRespawned', source)
 	-- Whoever handles the respawn cancels the event if there is no place for the player.
 	if WasEventCanceled() then

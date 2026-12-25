@@ -246,6 +246,8 @@ lib.callback.register('qbx_medical:server:respawn', function(source)
 end)
 
 lib.callback.register('qbx_medical:server:log', function(_, event, message)
+	if type(event) ~= 'string' or type(message) ~= 'string' then return end
+
 	logger.log({source = 'qbx_medical', event = event, message = message})
 end)
 

@@ -63,10 +63,14 @@ local function respawn()
     plyState.invBusy = false
 end
 
+local respawnCheck = 0
+
 ---Allow player to respawn
 function CheckForRespawn()
+    respawnCheck += 1
+    local check = respawnCheck
     RespawnHoldTime = 5
-    while DeathState == sharedConfig.deathState.DEAD do
+    while DeathState == sharedConfig.deathState.DEAD and respawnCheck == check do
         if IsControlPressed(0, 38) and RespawnHoldTime <= 1 and allowRespawn then
             respawn()
             return
@@ -143,6 +147,7 @@ exports('KillPlayer', function(attacker, weapon)
     if (attacker or weapon) and DeathState ~= sharedConfig.deathState.DEAD then
         LogKiller('logDeath', 'logs.death_log_message', GetKiller(attacker, weapon))
     end
+    if DeathTime <= 0 then DeathTime = config.deathTime end
     OnDeath(attacker, weapon)
 end)
 

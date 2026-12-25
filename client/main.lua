@@ -228,6 +228,7 @@ RegisterNetEvent('qbx_medical:client:playerRevived', function()
         local pos = GetEntityCoords(cache.ped, true)
         NetworkResurrectLocalPlayer(pos.x, pos.y, pos.z, GetEntityHeading(cache.ped), true, false)
         SetDeathState(sharedConfig.deathState.ALIVE)
+        DeathTime = 0
         SetEntityInvincible(cache.ped, false)
         EndLastStand()
     end

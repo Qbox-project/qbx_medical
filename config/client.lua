@@ -170,6 +170,9 @@ return {
         [`WEAPON_SNSPISTOL`] = weaponClasses.SMALL_CALIBER,
         [`WEAPON_SNSPISTOL_MK2`] = weaponClasses.SMALL_CALIBER,
         [`WEAPON_VINTAGEPISTOL`] = weaponClasses.SMALL_CALIBER,
+        [`WEAPON_CERAMICPISTOL`] = weaponClasses.SMALL_CALIBER,
+        [`WEAPON_PISTOLXM3`] = weaponClasses.SMALL_CALIBER,
+        [`WEAPON_TECPISTOL`] = weaponClasses.SMALL_CALIBER,
 
         --[[ Medium Caliber ]] --
         [`WEAPON_ADVANCEDRIFLE`] = weaponClasses.MEDIUM_CALIBER,
@@ -190,6 +193,10 @@ return {
         [`WEAPON_SMG_MK2`] = weaponClasses.MEDIUM_CALIBER,
         [`WEAPON_SPECIALCARBINE`] = weaponClasses.MEDIUM_CALIBER,
         [`WEAPON_SPECIALCARBINE_MK2`] = weaponClasses.MEDIUM_CALIBER,
+        [`WEAPON_GADGETPISTOL`] = weaponClasses.MEDIUM_CALIBER,
+        [`WEAPON_MILITARYRIFLE`] = weaponClasses.MEDIUM_CALIBER,
+        [`WEAPON_NAVYREVOLVER`] = weaponClasses.MEDIUM_CALIBER,
+        [`WEAPON_TACTICALRIFLE`] = weaponClasses.MEDIUM_CALIBER,
 
         --[[ High Caliber ]] --
         [`WEAPON_ASSAULTRIFLE`] = weaponClasses.HIGH_CALIBER,
@@ -205,6 +212,10 @@ return {
         [`WEAPON_MUSKET`] = weaponClasses.HIGH_CALIBER,
         [`WEAPON_RAILGUN`] = weaponClasses.HIGH_CALIBER,
         [`WEAPON_HEAVYRIFLE`] = weaponClasses.HIGH_CALIBER,
+        [`WEAPON_BATTLERIFLE`] = weaponClasses.HIGH_CALIBER,
+        [`WEAPON_PRECISIONRIFLE`] = weaponClasses.HIGH_CALIBER,
+        [`WEAPON_RAILGUNXM3`] = weaponClasses.HIGH_CALIBER,
+        [`WEAPON_SNIPERRIFLE`] = weaponClasses.HIGH_CALIBER,
 
         --[[ Shotguns ]] --
         [`WEAPON_ASSAULTSHOTGUN`] = weaponClasses.SHOTGUN,
@@ -215,6 +226,7 @@ return {
         [`WEAPON_PUMPSHOTGUN_MK2`] = weaponClasses.SHOTGUN,
         [`WEAPON_SAWNOFFSHOTGUN`] = weaponClasses.SHOTGUN,
         [`WEAPON_AUTOSHOTGUN`] = weaponClasses.SHOTGUN,
+        [`WEAPON_COMBATSHOTGUN`] = weaponClasses.SHOTGUN,
 
         --[[ Animals ]] --
         [`WEAPON_ANIMAL`] = weaponClasses.WILDLIFE, -- Animal
@@ -229,6 +241,7 @@ return {
         [`WEAPON_KNIFE`] = weaponClasses.CUTTING,
         [`WEAPON_MACHETE`] = weaponClasses.CUTTING,
         [`WEAPON_SWITCHBLADE`] = weaponClasses.CUTTING,
+        [`WEAPON_STONE_HATCHET`] = weaponClasses.CUTTING,
 
         --[[ Light Impact ]] --
         [`WEAPON_KNUCKLE`] = weaponClasses.LIGHT_IMPACT,
@@ -257,6 +270,7 @@ return {
         [`WEAPON_STICKYBOMB`] = weaponClasses.EXPLOSIVE,
         [`WEAPON_HELI_CRASH`] = weaponClasses.EXPLOSIVE,
         [`WEAPON_EMPLAUNCHER`] = weaponClasses.EXPLOSIVE,
+        [`WEAPON_GRENADELAUNCHER`] = weaponClasses.EXPLOSIVE,
 
         --[[ Other ]] --
         [`WEAPON_FALL`] = weaponClasses.OTHER, -- Fall

@@ -49,7 +49,7 @@
     },
     "logs": {
         "death_log_title": "%s (%s) er dáinn",
-        "death_log_message": "%s has killed %s með **%s** (%s)",
+        "death_log_message": "%s drap %s með **%s** (%s)",
         "last_stand_log_message": "%s sló %s niður með **%s** (%s)"
     }
 }

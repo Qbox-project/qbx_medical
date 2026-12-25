@@ -9,7 +9,7 @@
     "info": {
         "self_death": "Eux-Même ou un PNJ",
         "wep_unknown": "Inconnu",
-        "status": "Check Status",
+        "status": "Vérifier l'état",
         "healthy": "Vous êtes maintenant en parfaite santé !",
         "pain_message": "Votre %s est %s",
         "many_places": "Vous avez mal à plusieurs endroits ...",

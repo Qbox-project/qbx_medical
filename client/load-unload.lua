@@ -6,7 +6,11 @@ CharacterLoaded = plyState.isLoggedIn
 
 -- Some multicharacter resources never trigger QBCore:Client:OnPlayerLoaded on this client.
 AddStateBagChangeHandler('isLoggedIn', ('player:%s'):format(cache.serverId), function(_, _, value)
-    if value then CharacterLoaded = true end
+    if not value then return end
+    CharacterLoaded = true
+    if DeathState == sharedConfig.deathState.ALIVE then
+        DeathState = plyState[DEATH_STATE_STATE_BAG] or DeathState
+    end
 end)
 
 ---Initialize health and armor settings on the player's ped

@@ -64,6 +64,7 @@ local function respawn()
         end
         return false
     end
+    if not CharacterLoaded then return true end
     if QBX.PlayerData.metadata.ishandcuffed then
         TriggerEvent('police:client:GetCuffed', -1)
     end

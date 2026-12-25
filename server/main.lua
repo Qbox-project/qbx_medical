@@ -41,6 +41,12 @@ AddStateBagChangeHandler(DEATH_STATE_STATE_BAG, nil, function(bagName, _, value)
         if value == sharedConfig.deathState.ALIVE then
             respawning[playerId] = nil
         end
+    elseif playerId ~= 0 and value ~= sharedConfig.deathState.ALIVE then
+        -- A change made right before a logout arrives after the reset on logout.
+        SetTimeout(0, function()
+            if exports.qbx_core:GetPlayer(playerId) then return end
+            Player(playerId).state:set(DEATH_STATE_STATE_BAG, sharedConfig.deathState.ALIVE, true)
+        end)
     end
 end)
 
